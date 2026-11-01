@@ -1,0 +1,67 @@
+name: Claude Code Ollama live and mock
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      run_live:
+        type: boolean
+        default: false
+        description: Requires an OLLAMA_API_KEY secret available to the caller
+      source_ref:
+        type: string
+        default: ''
+  workflow_call:
+    inputs:
+      run_live:
+        type: boolean
+        default: true
+      source_ref:
+        type: string
+        required: true
+    secrets:
+      OLLAMA_API_KEY:
+        required: true
+permissions:
+  contents: read
+jobs:
+  live:
+    if: ${{ inputs.run_live == true }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: lmctl-ai/claude-ollama-live
+          ref: ${{ inputs.source_ref || github.sha }}
+          persist-credentials: false
+      - uses: ./.github/actions/claude
+      - name: Live failing control - synthetic invalid bearer must be rejected
+        run: node scripts/probe.mjs invalid-auth
+        env:
+          PROBE_LANE: live
+          PROBE_BASE_URL: https://ollama.com
+          PROBE_MODEL: glm-5.3-flash
+      - name: One real non-interactive prompt - secret remains in Actions environment only
+        run: node scripts/probe.mjs positive
+        env:
+          OLLAMA_API_KEY: ${{ secrets.OLLAMA_API_KEY }}
+          PROBE_LANE: live
+          PROBE_BASE_URL: https://ollama.com
+          PROBE_MODEL: glm-5.3-flash
+  mock:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: lmctl-ai/claude-ollama-live
+          ref: ${{ inputs.source_ref || github.sha }}
+          persist-credentials: false
+      - uses: ./.github/actions/claude
+      - name: Latest lmmock release plus matching private fixture compiler
+        run: node scripts/setup-mock.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Same prompt and positive oracle; wrong-reply failing control
+        run: node scripts/mock.mjs
+        env:
+          PROBE_MODEL: glm-5.3-flash

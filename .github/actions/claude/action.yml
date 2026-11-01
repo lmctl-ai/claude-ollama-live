@@ -1,0 +1,12 @@
+name: Private pinned Claude Code
+description: Install and verify the requested native CLI without a global install or user config
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '24'
+    - run: node scripts/setup-claude.mjs
+      shell: bash
+    - run: npm test
+      shell: bash
