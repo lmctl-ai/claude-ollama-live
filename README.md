@@ -74,3 +74,19 @@ This no-tools probe does not qualify agent tools, thinking, caching, error recov
 
 Run `npm test` for the offline oracle. Actions are the authoritative live proof; inspect the private
 runner's job conclusions and safe JSON summaries, not only the public mock workflow's green badge.
+
+## Recorded proof (2026-11-01)
+
+[Organization-scoped run 41307839637](https://github.com/lmctlhq/claude-ollama-live-runner/actions/runs/41307839637)
+is SUCCESS with **both live and mock jobs actually run**. It pins public executable source
+`3c30d6fa5c3f2107c224d1f67a5b8fb5977388fd` and private caller `820c08642b08d12337be4681bb49a5e6217530c6`.
+
+- Live: Claude Code 2.1.316 + `glm-5.3-flash`, exact requested reply, exit 0, reported usage 92 input / 33 output, zero cache counters.
+- Live invalid-bearer control: rejected with client exit 1. No actual key is used for that control.
+- Mock: latest lmmock v0.1.94 + shipped Anthropic fixture, exact reply, exit 0, synthetic usage 2 input / 2 output. Audit proves one actual /v1/messages/200 request.
+- Mock wrong-reply control: HTTP 200 and client exit 0, but the exact-reply oracle rejects it. This proves the gate can fail semantically.
+
+[Public run 41307705031](https://github.com/lmctl-ai/claude-ollama-live/actions/runs/41307705031)
+is also green for mock; its live job is explicitly skipped and is not included in live qualification.
+Only one successful real-model invocation was made for the proof. No tool execution, long context,
+thinking controls, cache behavior or real billing accuracy is certified by this no-tools smoke test.
