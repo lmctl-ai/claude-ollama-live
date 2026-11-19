@@ -1,5 +1,7 @@
 # Claude Code with Ollama Cloud, qualified in Actions
 
+Documentation: [Quick reference](https://www.lmctl.com/tools/claude-ollama-live/) · [LLM skill](https://www.lmctl.com/tools/claude-ollama-live/skill.html) · [Guide](https://www.lmctl.com/tools/claude-ollama-live/guide.html) · [Reference](https://www.lmctl.com/tools/claude-ollama-live/reference.html)
+
 This repository defines one shared CLI probe and a reusable workflow with live and mock jobs.
 Claude Code is pinned to npm `@anthropic-ai/claude-code@2.1.316`, installed in a private prefix.
 Every invocation gets a temporary HOME and CLAUDE_CONFIG_DIR; no session is persisted.
