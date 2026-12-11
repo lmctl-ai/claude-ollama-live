@@ -6,5 +6,4 @@ await command('gh',['release','download',tag,'--repo','lmctl-ai/lmmock','--patte
 const sums=fs.readFileSync(path.join(dir,'SHA256SUMS'),'utf8').trim().split('\n').map(s=>s.trim().split(/\s+/));
 for(const name of ['lmmock-linux-x64']){const expected=sums.find(r=>r[1].replace(/^\*/,'')===name)?.[0];const actual=crypto.createHash('sha256').update(fs.readFileSync(path.join(dir,name))).digest('hex');if(actual!==expected)throw Error('release checksum mismatch');}
 fs.chmodSync(path.join(dir,'lmmock-linux-x64'),0o700);
-fs.appendFileSync(process.env.GITHUB_ENV,'LMMOCK_BIN='+path.join(dir,'lmmock-linux-x64')+'
-');console.log(JSON.stringify({lmmock_release:tag,checksums_verified:true}));
+fs.appendFileSync(process.env.GITHUB_ENV,'LMMOCK_BIN='+path.join(dir,'lmmock-linux-x64')+'\n');console.log(JSON.stringify({lmmock_release:tag,checksums_verified:true}));
