@@ -65,12 +65,10 @@ See [GitHub organization secrets and reuse](https://docs.github.com/en/actions/h
 
 ## Mock scope and known release gaps
 
-The job downloads the latest lmmock Linux release, verifies SHA256SUMS, and uses its shipped
-`examples/llm-api.lms` Anthropic Handler over real loopback HTTP. At initial qualification latest is v0.1.94.
+The job downloads the latest lmmock Linux release, verifies SHA256SUMS, and uses its built-in
+`llm-api` Anthropic Handler (`lmmock exec --builtin llm-api`) over real loopback HTTP. Verified with v0.1.117.
 The release's Anthropic auth check accepts x-api-key, not Ollama's bearer convention; omit optional mock apiKey
 instead of pretending bearer authentication was tested. The shared Claude client still uses bearer auth.
-The released scripts use a retired export surface/leading flag, so the matching **private** fixture compiler
-is pinned to 0.2.448. Newer 0.2.452 cannot compile that released script unchanged.
 Fixtures provide canned text/usage and simple tools, not a live model or exhaustive Claude Code tool schemas.
 This no-tools probe does not qualify agent tools, thinking, caching, error recovery, or usage billing.
 
